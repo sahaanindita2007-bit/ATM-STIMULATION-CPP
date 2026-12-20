@@ -1,5 +1,25 @@
 #include <iostream>
+#include <string>
 using namespace std;
+bool pinverify(string createdpin){
+    string enterpin;
+    for(int attempt=1;attempt<=3;attempt++){
+        cout<<"Enter PIN:"<<endl;
+        cin>>enterpin;
+        if(enterpin==createdpin){
+            cout<<"Correct PIN."<<endl;
+            cout<<"You are ready to access the ATM....";
+            return true;
+        }
+        else{
+            cout<<"Incorrect PIN!"<<endl;
+            cout<<3-attempt<<" Attempts remaining."<<endl;
+        }
+    }
+    cout<<"Session is locked."<<endl;
+    cout<<"ATM access is blocked for 24 hours...";
+    return false;
+}
 int main(){
     string pin,repin;
     cout<<"---WELCOME TO ATM----"<<endl;
@@ -24,5 +44,6 @@ int main(){
     }
     cout<<"PIN successfully created!"<<endl;
     cout<<"Your account is ready."<<endl;
+    string createdpin=pin;
     return 0;
 }
