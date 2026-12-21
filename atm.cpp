@@ -1,6 +1,9 @@
 #include <iostream>
 #include <string>
 using namespace std;
+double scurrentbalance=10000.00;
+double ccurrentbalance=10000.00;
+double sacurrentbalance=10000.00;
 bool pinverify(string createdpin){
     string enterpin;
     for(int attempt=1;attempt<=3;attempt++){
@@ -19,6 +22,42 @@ bool pinverify(string createdpin){
     cout<<"Session is locked."<<endl;
     cout<<"ATM access is blocked for 24 hours...";
     return false;
+}
+void checkbalance(){
+    int choice;
+    do{
+        cout<<"Choose account type:"<<endl;
+        cout<<"1.Savings Account."<<endl;
+        cout<<"2.Current Account."<<endl;
+        cout<<"3.Salary Acoount."<<endl;
+        cout<<"4.Back."<<endl;
+        cin>>choice;
+        switch(choice){
+            case 1:
+                cout<<"Current Balance:"<<scurrentbalance<<"/-"<<endl;
+                cout<<"Account Type:Savings Account."<<endl;
+                if (scurrentbalance<2000.00){
+                    cout<<"Your minimum balance should be 2,000/-";
+                }
+                break;
+            case 2:
+                cout<<"Current Balance:"<<ccurrentbalance<<"/-"<<endl;
+                cout<<"Account Type:Current Account."<<endl;
+                if (ccurrentbalance<2000.00){
+                    cout<<"Your minimum balance should be 2,000/-";
+                }
+                break;
+            case 3:
+                cout<<"Current Balance:"<<sacurrentbalance<<"/-"<<endl;
+                cout<<"Account Type:Salary Account."<<endl;
+                if (sacurrentbalance<2000.00){
+                    cout<<"Your minimum balance should be 2,000/-"<<endl;
+                }
+                break;
+            case 4:cout<<"Going back..."<<endl;break;
+            default:cout<<"Invalid choice!"<<endl;break;
+        }
+    }while(choice!=4);
 }
 int main(){
     string pin,repin;
