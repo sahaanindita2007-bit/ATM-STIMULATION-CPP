@@ -59,6 +59,121 @@ void checkbalance(){
         }
     }while(choice!=4);
 }
+void depositmoney(){
+        int choice;
+        double deposit;
+    do{
+        cout<<"Choose account type:"<<endl;
+        cout<<"1.Savings Account."<<endl;
+        cout<<"2.Current Account."<<endl;
+        cout<<"3.Salary Acoount."<<endl;
+        cout<<"4.Back."<<endl;
+        cin>>choice;
+        int choice1;
+        switch(choice){
+            case 1:
+                cout<<"Enter deposit amount:";
+                cin>>deposit;
+                if(deposit<=0.00){
+                    cout<<"Invalid deposit amount."<<endl;
+                }
+                else if(deposit>20000.00){
+                    cout<<"Deposit amount exceeded."<<endl;
+                }
+                else{
+                    cout<<"Confirm your deposit:"<<endl;
+                    cout<<"1.Yes"<<endl;
+                    cout<<"2.No"<<endl;
+                    cout<<"Enter your choice:";
+                    cin>>choice1;
+                    switch(choice1){
+                        case 1:
+                            cout<<"ATM TRANSACTION Successful"<<endl;
+                            cout<<deposit<<endl;
+                            cout<<"Deposited amount"<<endl;
+                            cout<<"Account:Savings Account"<<endl;
+                            cout<<"Previous balance:"<<scurrentbalance<<"/-"<<endl;
+                            cout<<"Deposited:"<<deposit<<"/-"<<endl;
+                            scurrentbalance+=deposit;
+                            cout<<"New balance:"<<scurrentbalance<<"/-"<<endl;
+                            break;
+                        case 2:
+                            cout<<"Your deposit has been cancelled."<<endl;
+                            cout<<"Your account balance remains unchanged."<<endl;
+                            break;
+                        default:cout<<"Invalid choice."<<endl;break;
+                    }
+                    break;
+                case 2:
+                    cout<<"Enter deposit amount:";
+                    cin>>deposit;
+                    if(deposit<=0.00){
+                        cout<<"Invalid deposit amount."<<endl;
+                    }
+                    if(deposit>20000.00){
+                        cout<<"Deposit amount exceeded."<<endl;
+                    }
+                    cout<<"Confirm your deposit:"<<endl;
+                    cout<<"1.Yes"<<endl;
+                    cout<<"2.No"<<endl;
+                    cout<<"Enter your choice:";
+                    cin>>choice1;
+                    switch(choice1){
+                        case 1:
+                            cout<<"ATM TRANSACTION Successful"<<endl;
+                            cout<<deposit<<endl;
+                            cout<<"Deposited amount"<<endl;
+                            cout<<"Account:Current Account"<<endl;
+                            cout<<"Previous balance:"<<ccurrentbalance<<"/-"<<endl;
+                            cout<<"Deposited:"<<deposit<<"/-"<<endl;
+                            ccurrentbalance+=deposit;
+                            cout<<"New balance:"<<ccurrentbalance<<"/-"<<endl;
+                            break;
+                        case 2:
+                            cout<<"Your deposit has been cancelled."<<endl;
+                            cout<<"Your account balance remains unchanged."<<endl;
+                            break;
+                        default:cout<<"Invalid choice."<<endl;break;
+                    }
+                    break;
+                case 3:
+                    cout<<"Enter deposit amount:";
+                    cin>>deposit;
+                    if(deposit<=0.00){
+                        cout<<"Invalid deposit amount."<<endl;
+                    }
+                    if(deposit>20000.00){
+                        cout<<"Deposit amount exceeded."<<endl;
+                    }
+                    cout<<"Confirm your deposit:"<<endl;
+                    cout<<"1.Yes"<<endl;
+                    cout<<"2.No"<<endl;
+                    cout<<"Enter your choice:";
+                    cin>>choice1;
+                    switch(choice1){
+                        case 1:
+                            cout<<"ATM TRANSACTION Successful"<<endl;
+                            cout<<deposit<<endl;
+                            cout<<"Deposited amount"<<endl;
+                            cout<<"Account:Salary Account"<<endl;
+                            cout<<"Previous balance:"<<sacurrentbalance<<"/-"<<endl;
+                            cout<<"Deposited:"<<deposit<<"/-"<<endl;
+                            sacurrentbalance+=deposit;
+                            cout<<"New balance:"<<sacurrentbalance<<"/-"<<endl;
+                            break;
+                        case 2:
+                            cout<<"Your deposit has been cancelled."<<endl;
+                            cout<<"Your account balance remains unchanged."<<endl;
+                            break;
+                        default:cout<<"Invalid choice."<<endl;break;
+                    }
+                    break;
+                case 4:cout<<"Going back...."<<endl;break;
+                default:cout<<"Invalid choice."<<endl;break;
+            }
+        }
+    }while(choice!=4);
+}
 int main(){
     string pin,repin;
     cout<<"---WELCOME TO ATM----"<<endl;
