@@ -29,7 +29,7 @@ void checkbalance(){
         cout<<"Choose account type:"<<endl;
         cout<<"1.Savings Account."<<endl;
         cout<<"2.Current Account."<<endl;
-        cout<<"3.Salary Acoount."<<endl;
+        cout<<"3.Salary Account."<<endl;
         cout<<"4.Back."<<endl;
         cin>>choice;
         switch(choice){
@@ -66,7 +66,7 @@ void depositmoney(){
         cout<<"Choose account type:"<<endl;
         cout<<"1.Savings Account."<<endl;
         cout<<"2.Current Account."<<endl;
-        cout<<"3.Salary Acoount."<<endl;
+        cout<<"3.Salary Account."<<endl;
         cout<<"4.Back."<<endl;
         cin>>choice;
         int choice1;
@@ -171,6 +171,137 @@ void depositmoney(){
                 case 4:cout<<"Going back...."<<endl;break;
                 default:cout<<"Invalid choice."<<endl;break;
             }
+        }
+    }while(choice!=4);
+}
+void cashwithdraw(){
+    int choice;
+    int withdraw;
+    do{
+        cout<<"Choose account type:"<<endl;
+        cout<<"1.Savings Account."<<endl;
+        cout<<"2.Current Account."<<endl;
+        cout<<"3.Salary Account."<<endl;
+        cout<<"4.Back."<<endl;
+        cin>>choice;
+        int choice1;
+        switch(choice){
+            case 1:
+                cout<<"Enter Withdrawal amount:";
+                cin>>withdraw;
+                if(withdraw<=0){
+                    cout<<"Invalid value."<<endl;
+                }
+                else{
+                    if(scurrentbalance>500.00 && withdraw<=scurrentbalance-500.00){
+                    cout<<"Confirm your withdrawal:"<<endl;
+                    cout<<"1.Yes"<<endl;
+                    cout<<"2.No"<<endl;
+                    cout<<"Enter your choice:";
+                    cin>>choice1;
+                    switch(choice1){
+                        case 1:
+                            cout<<"---------BANK ATM---------"<<endl;
+                            cout<<"--TRANSACTION SUCCESSFUL--"<<endl;
+                            cout<<withdraw<<"/-"<<endl;
+                            cout<<"Cash withdrawal successful!"<<endl;
+                            cout<<"Account type: Savings Account."<<endl;
+                            cout<<"Amount withdrawn: "<<withdraw<<endl;
+                            scurrentbalance-=withdraw;
+                            cout<<"Remaining balance: "<<scurrentbalance<<endl;
+                            cout<<"Please collect your cash!"<<endl;
+                            cout<<"Thank you for banking with us...."<<endl;
+                            break;
+                        case 2:
+                            cout<<"Your withdrawal has been cancelled."<<endl;
+                            cout<<"Your account balance remains unchanged."<<endl;
+                            break;
+                        default:cout<<"Invalid choice."<<endl;break;
+                    }
+                    }
+                    else{
+                        cout<<"Insufficient balance!"<<endl;
+                    }
+                }
+                break;
+            case 2:
+                cout<<"Enter Withdrawal amount:";
+                cin>>withdraw;
+                if(withdraw<=0){
+                    cout<<"Invalid value."<<endl;
+                }
+                else{
+                    if(ccurrentbalance>500.00 && withdraw<=ccurrentbalance-500.00){
+                    cout<<"Confirm your withdrawal:"<<endl;
+                    cout<<"1.Yes"<<endl;
+                    cout<<"2.No"<<endl;
+                    cout<<"Enter your choice:";
+                    cin>>choice1;
+                    switch(choice1){
+                        case 1:
+                            cout<<"---------BANK ATM---------"<<endl;
+                            cout<<"--TRANSACTION SUCCESSFUL--"<<endl;
+                            cout<<withdraw<<"/-"<<endl;
+                            cout<<"Cash withdrawal successful!"<<endl;
+                            cout<<"Account type: Current Account."<<endl;
+                            cout<<"Amount withdrawn: "<<withdraw<<endl;
+                            ccurrentbalance-=withdraw;
+                            cout<<"Remaining balance: "<<ccurrentbalance<<endl;
+                            cout<<"Please collect your cash!"<<endl;
+                            cout<<"Thank you for banking with us...."<<endl;
+                            break;
+                        case 2:
+                            cout<<"Your withdrawal has been cancelled."<<endl;
+                            cout<<"Your account balance remains unchanged."<<endl;
+                            break;
+                        default:cout<<"Invalid choice."<<endl;break;
+                    }
+                    }
+                    else{
+                        cout<<"Insufficient balance!"<<endl;
+                    }
+                }
+                break;
+                case 3:
+                    cout<<"Enter Withdrawal amount:";
+                cin>>withdraw;
+                if(withdraw<=0){
+                    cout<<"Invalid value."<<endl;
+                }
+                else{
+                    if(sacurrentbalance>500.00 && withdraw<=sacurrentbalance-500.00){
+                    cout<<"Confirm your withdrawal:"<<endl;
+                    cout<<"1.Yes"<<endl;
+                    cout<<"2.No"<<endl;
+                    cout<<"Enter your choice:";
+                    cin>>choice1;
+                    switch(choice1){
+                        case 1:
+                            cout<<"---------BANK ATM---------"<<endl;
+                            cout<<"--TRANSACTION SUCCESSFUL--"<<endl;
+                            cout<<withdraw<<"/-"<<endl;
+                            cout<<"Cash withdrawal successful!"<<endl;
+                            cout<<"Account type: Salary Account."<<endl;
+                            cout<<"Amount withdrawn: "<<withdraw<<endl;
+                            sacurrentbalance-=withdraw;
+                            cout<<"Remaininalance: "<<sacurrentbalance<<endl;
+                            cout<<"Please collect your cash!"<<endl;
+                            cout<<"Thank you for banking with us...."<<endl;
+                            break;
+                        case 2:
+                            cout<<"Your withdrawal has been cancelled."<<endl;
+                            cout<<"Your account balance remains unchanged."<<endl;
+                            break;
+                        default:cout<<"Invalid choice."<<endl;break;
+                    }
+                    }
+                    else{
+                        cout<<"Insufficient balance!"<<endl;
+                    }
+                }
+                break;
+            case 4:cout<<"Going back...."<<endl;break;
+            default:cout<<"Invalid choice."<<endl;break;
         }
     }while(choice!=4);
 }
